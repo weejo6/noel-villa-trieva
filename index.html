@@ -20,13 +20,25 @@ svg{display:block;width:100%}
 .in{max-width:1120px;margin:auto}
 
 header{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);height:max(620px,min(100svh,58vw));overflow:hidden;background:var(--deep)}
-.photo{grid-area:1/2;height:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%)}
+.photo{grid-area:1/2;height:100%;position:relative;overflow:hidden}.photo svg{position:absolute;inset:0;height:100%}
+.photo:after{content:"";position:absolute;inset:0 0 0 -1px;background:linear-gradient(90deg,var(--deep),transparent 24%);pointer-events:none}
 .top{grid-area:1/1;align-self:center;position:relative;z-index:1;padding:0 0 7vh max(6vw,20px)}
 h1{font-size:clamp(40px,5.6vw,78px);color:#fff}
 .top p{margin-top:16px;color:var(--blush);font-size:19px}
 .top .game{max-width:25em;text-wrap:balance;margin-top:30px;font-size:17px;color:var(--soft)}
 .peek{position:absolute;left:max(6vw,20px);bottom:-2px;width:clamp(90px,9vw,130px)}
 .gl{animation:tw 2.4s ease-in-out infinite}.fl{animation:fl 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.lu{animation:0s ease-in-out infinite}
+.as1{animation-name:as;animation-duration:5s}.as2{animation-name:as;animation-duration:6s;animation-delay:-2s}
+.tete{animation-name:te;animation-duration:5.5s}.as2 .tete{animation-duration:6.5s;animation-delay:-3s}
+.jg{animation-name:ja;animation-duration:1.9s}.jd{animation-name:jb;animation-duration:1.9s}.as2 .jg,.as2 .jd{animation-duration:2.6s}
+.cache{animation-name:ca;animation-duration:9s}.plonge{animation-name:pl;animation-duration:7s;animation-delay:-1s}.p2{animation-duration:8s;animation-delay:-5s}
+@keyframes as{0%,to{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes te{0%,to{transform:rotate(-6deg)}20%{transform:rotate(5deg)}35%{transform:rotate(-3deg)}60%{transform:rotate(7deg)}80%{transform:rotate(2deg)}}
+@keyframes ja{0%,to{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes jb{0%,to{transform:rotate(8deg)}50%{transform:rotate(-8deg)}}
+@keyframes ca{0%,42%,to{transform:none}12%{transform:rotate(4deg)}24%{transform:rotate(-2deg)}34%{transform:rotate(4deg)}50%,66%{transform:translateX(-100px)}74%{transform:translateX(-45px) rotate(3deg)}80%{transform:translateX(-52px)}90%{transform:translateX(4px) rotate(3deg)}}
+@keyframes pl{0%,40%,to{transform:none}10%{transform:rotate(-6deg)}22%{transform:rotate(6deg)}32%{transform:rotate(-4deg)}50%,68%{transform:translateY(64px)}78%{transform:translateY(24px)}86%{transform:translateY(30px)}95%{transform:translateY(-3px)}}
 @keyframes fl{0%,to{opacity:.55;transform:scale(.9)}30%{opacity:.9;transform:scale(1.08)}55%{opacity:.6;transform:scale(.95)}75%{opacity:1;transform:scale(1.12)}}
 nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 nav a{display:grid;place-items:center;min-height:46px;padding:0 22px;border-radius:23px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
@@ -74,7 +86,7 @@ li span{display:block;margin-top:5px;color:var(--soft);line-height:1.35}
 @keyframes st{0%{opacity:0;transform:translateY(14px)}50%{opacity:.75}to{opacity:0;transform:translateY(-16px)}}
 .bub{animation:bu 2.6s linear infinite}@keyframes bu{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}to{opacity:0;transform:translateY(-70px)}}
 .tw{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}
-.off .a,.off .steam,.off .bub,.off .tw,.off .gl,.off .fl{animation:none}
+.off .a,.off .steam,.off .bub,.off .tw,.off .gl,.off .lu,.off .fl{animation:none}
 .deep{background:var(--deep)}
 
 #le-25{background:linear-gradient(var(--snow) 30%,#a9d9e8 62%);color:var(--ink);padding-bottom:0}
@@ -86,10 +98,10 @@ footer{background:#fff;color:var(--red);text-align:center;padding:12px 20px 56px
 footer p{font:400 clamp(26px,4vw,38px)/1.15 "Yeseva One",Georgia,serif}
 
 .light{--wall:#ffd2b5;--shade:#eba98d;--win:#8cc7da;--shut:#a51d38;--roof:#a4505a;--s1:#fff;--s2:#d3ebf2;--far:#d9eff5;--mid:#e8f6fa;--fir:#2c7a63;--fir2:#1c5c4d;--lamp:#e8324f}
-@media(prefers-reduced-motion:reduce){.a,.steam,.bub,.tw,.gl,.fl{animation:none}.pic svg{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.a,.steam,.bub,.tw,.gl,.fl,.lu{animation:none}.pic svg{transition:none}html{scroll-behavior:auto}}
 @media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}li b{font-size:18px}.pic{height:148px}.wide .pic{height:180px}.tall .pic{height:200px}li span{font-size:15px}}
 @media(max-width:800px){header{display:block;height:auto}.top{padding:36px 20px 0;text-align:center}nav{justify-content:center;margin-top:20px}.top p{margin-top:10px}
-.photo{height:auto;aspect-ratio:3/3.7;max-height:900px;margin-top:-22%;-webkit-mask:linear-gradient(transparent 6%,#000 34%);mask:linear-gradient(transparent 6%,#000 34%)}.top{position:relative}header{display:flex;flex-direction:column}.photo{order:2}.game,.peek{display:none}}
+.photo{height:auto;aspect-ratio:3/3.7;max-height:900px;margin-top:-22%}.photo:after{inset:-1px 0 0;background:linear-gradient(var(--deep) 6%,transparent 34%)}.top{position:relative}header{display:flex;flex-direction:column}.photo{order:2}.game,.peek{display:none}}
 @media(max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -150,13 +162,21 @@ footer p{font:400 clamp(26px,4vw,38px)/1.15 "Yeseva One",Georgia,serif}
 </svg>
 
 <header>
-  <svg class="photo" viewBox="0 0 1500 2000" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Le salon de la Villa Trieva à Noël : sapin illuminé, guirlande sur la poutre, lutins cachés">
+  <div class="photo" role="img" aria-label="Le salon de la Villa Trieva à Noël : sapin illuminé, guirlande sur la poutre, lutins cachés">
+  <svg viewBox="0 0 1500 2000" preserveAspectRatio="xMidYMax slice"><image href="maison-fond.jpg" width="1500" height="2000"/></svg>
+  <svg viewBox="0 0 1500 2000" preserveAspectRatio="xMidYMax slice">
     <defs><radialGradient id="glo"><stop stop-color="#fff6d0"/><stop offset=".3" stop-color="#ffd67a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient></defs>
-    <image href="maison.jpg" width="1500" height="2000"/>
+    <!-- Lutins découpés dans la photo, animés par-dessus le décor reconstitué -->
+    <clipPath id="cp"><path d="M541 1500L536 1661L533 1770H720V1500z"/></clipPath><clipPath id="cl"><path d="M541 1380H640V1457H541z"/></clipPath><clipPath id="cr"><path d="M640 1380H740V1467H640z"/></clipPath>
+    <g class="lu as1" style="transform-origin:845.0px 773.8px"><image class="lu jg" style="transform-origin:835.0px 773.8px" href="lutins/beam-g.webp" x="824" y="771" width="28" height="64"/><image class="lu jd" style="transform-origin:862.5px 774.4px" href="lutins/beam-d.webp" x="848" y="771" width="46" height="64"/><image class="lu " style="transform-origin:845.0px 773.8px" href="lutins/beam-corps.webp" x="792" y="724" width="103" height="64"/><image class="lu tete" style="transform-origin:849.7px 725.3px" href="lutins/beam-tete.webp" x="803" y="662" width="75" height="68"/></g>
+    <g class="lu as2" style="transform-origin:185.6px 1408.8px"><image class="lu jg" style="transform-origin:191.9px 1404.4px" href="lutins/sofa-g.webp" x="180" y="1402" width="40" height="53"/><image class="lu jd" style="transform-origin:210.6px 1399.4px" href="lutins/sofa-d.webp" x="203" y="1394" width="52" height="39"/><image class="lu " style="transform-origin:185.6px 1408.8px" href="lutins/sofa-corps.webp" x="140" y="1361" width="84" height="55"/><image class="lu tete" style="transform-origin:187.2px 1362.5px" href="lutins/sofa-tete.webp" x="142" y="1315" width="67" height="51"/></g>
+    <g clip-path="url(#cl)"><image class="lu plonge" style="transform-origin:570.5px 1456.7px" href="lutins/giftL.webp" x="545" y="1409" width="49" height="54"/></g><g clip-path="url(#cr)"><image class="lu plonge p2" style="transform-origin:683.6px 1466.2px" href="lutins/giftR.webp" x="662" y="1413" width="45" height="59"/></g>
+    <g clip-path="url(#cp)"><image class="lu cache" style="transform-origin:551.7px 1745.0px" href="lutins/post.webp" x="534" y="1550" width="90" height="200"/></g>
     <g fill="url(#glo)"><g class="gl" style="animation-delay:-0.0s"><circle cx="278" cy="751" r="22"/><circle cx="100" cy="657" r="17"/><circle cx="659" cy="1397" r="17"/><circle cx="0" cy="638" r="22"/><circle cx="815" cy="1259" r="22"/><circle cx="746" cy="1151" r="17"/><circle cx="1172" cy="799" r="13"/><circle cx="740" cy="1244" r="17"/><circle cx="490" cy="699" r="13"/><circle cx="668" cy="1295" r="13"/><circle cx="1090" cy="801" r="13"/><circle cx="764" cy="1325" r="17"/><circle cx="899" cy="802" r="13"/></g>
 <g class="gl" style="animation-delay:-0.8s"><circle cx="527" cy="712" r="17"/><circle cx="654" cy="734" r="22"/><circle cx="821" cy="784" r="17"/><circle cx="710" cy="1172" r="22"/><circle cx="118" cy="714" r="17"/><circle cx="674" cy="1226" r="17"/><circle cx="1133" cy="787" r="22"/><circle cx="596" cy="1373" r="17"/><circle cx="942" cy="764" r="22"/><circle cx="686" cy="1103" r="17"/><circle cx="233" cy="712" r="22"/><circle cx="439" cy="705" r="22"/></g>
 <g class="gl" style="animation-delay:-1.6s"><circle cx="900" cy="803" r="17"/><circle cx="1036" cy="759" r="22"/><circle cx="721" cy="765" r="13"/><circle cx="704" cy="1364" r="17"/><circle cx="593" cy="703" r="22"/><circle cx="699" cy="743" r="13"/><circle cx="710" cy="1271" r="17"/><circle cx="348" cy="749" r="22"/><circle cx="782" cy="1187" r="22"/><circle cx="54" cy="671" r="22"/><circle cx="779" cy="1226" r="13"/><circle cx="725" cy="1085" r="22"/></g><circle class="fl" style="animation-delay:-0.0s" cx="1229" cy="1262" r="34"/><circle class="fl" style="animation-delay:-0.5s" cx="1270" cy="1287" r="34"/><circle class="fl" style="animation-delay:-1.0s" cx="1288" cy="1305" r="34"/></g>
   </svg>
+  </div>
   <div class="top">
     <h1>Noël à la Villa Trieva</h1>
     <p>Notre menu de fête, en famille</p>
