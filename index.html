@@ -116,6 +116,24 @@ footer p{font:400 clamp(26px,4vw,38px)/1.15 "Yeseva One",Georgia,serif}
 @media(max-width:800px){header{display:block;height:auto}.top{padding:36px 20px 0;text-align:center}nav{justify-content:center;margin-top:20px}.top p{margin-top:10px}
 .photo{height:auto;aspect-ratio:3/3.7;max-height:900px;margin-top:-22%}.photo:after{inset:-1px 0 0;background:linear-gradient(var(--deep) 6%,transparent 34%)}.top{position:relative}header{display:flex;flex-direction:column}.photo{order:2}.game,.peek{display:none}}
 @media(max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Commande de boissons */
+.qte{display:inline-flex;align-items:center;height:46px;margin-top:12px;border-radius:23px;background:#ffffff1c;color:#fff}
+button{font:600 17px/1 Figtree,system-ui,sans-serif;border:0;border-radius:23px;min-height:46px;cursor:pointer;color:inherit;background:none;touch-action:manipulation}
+.qte button{width:46px;height:46px;font-size:24px}.qte output{min-width:26px;text-align:center;font-weight:600}
+.qte .plus1{width:auto;padding:0 22px;font-size:17px;background:var(--snow);color:#0f4d55}
+button:focus-visible,dialog :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panier{border:0;outline:6px solid #0b3a40;position:fixed;z-index:5;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:0 28px;min-height:56px;border-radius:28px;background:var(--gold);color:var(--ink);font-size:18px;white-space:nowrap;box-shadow:0 8px 28px #0007}
+dialog{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:26px;padding:28px 24px 24px;background:var(--snow);color:var(--ink);overscroll-behavior:contain}
+@media(max-width:640px){.panier{width:calc(100vw - 40px)}}
+dialog::backdrop{background:#2b050dcc}dialog h2{font-size:34px;color:var(--red)}
+dialog ul{margin:14px 0 6px}dialog li{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:18px}
+dialog .qte{margin:5px 0;background:#7d112814;color:var(--red);flex:none}
+dialog label{display:block;font-weight:600;margin-top:14px}
+dialog input{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;border:2px solid #d9a9ae;border-radius:14px;background:#fff;color:var(--ink);font:17px Figtree,system-ui,sans-serif}
+dialog input::placeholder{color:#8a5a63}
+dialog .go{width:100%;min-height:54px;border-radius:27px;margin-top:22px;background:var(--red);color:#fff;font-size:18px}dialog .go:disabled{opacity:.6}
+dialog .non{width:100%;margin-top:6px;color:var(--red)}dialog .err{margin-top:14px;color:#a3122c;font-weight:600}dialog .err:empty{display:none}
+dialog .bravo{margin-top:12px;font-size:18px}[hidden]{display:none!important}
 /* Textures : maille, flocons, tartan, neige, papier */
 :root{--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='.9' lighting-color='%23fff' result='l'%3E%3CfeDistantLight azimuth='225' elevation='31'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix in='l' type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url%28%23p%29'/%3E%3C/svg%3E");--knit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14'%3E%3Crect width='20' height='14' fill='%23000' fill-opacity='.17'/%3E%3Cg fill='%23fff' fill-opacity='.055' stroke='%23000' stroke-opacity='.13' stroke-width='.8'%3E%3Cg transform='translate%280 -14%29'%3E%3Cpath d='M.8 1.500C.5-3 4-3 5.500 1L9.600 11C10 15 8 16 6.500 13Z'/%3E%3Cpath d='M19.200 1.500C19.500-3 16-3 14.500 1L10.400 11C10 15 12 16 13.500 13Z'/%3E%3C/g%3E%3Cg transform='translate%280 0%29'%3E%3Cpath d='M.8 1.500C.5-3 4-3 5.500 1L9.600 11C10 15 8 16 6.500 13Z'/%3E%3Cpath d='M19.200 1.500C19.500-3 16-3 14.500 1L10.400 11C10 15 12 16 13.500 13Z'/%3E%3C/g%3E%3Cg transform='translate%280 14%29'%3E%3Cpath d='M.8 1.500C.5-3 4-3 5.500 1L9.600 11C10 15 8 16 6.500 13Z'/%3E%3Cpath d='M19.200 1.500C19.500-3 16-3 14.500 1L10.400 11C10 15 12 16 13.500 13Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");--flakes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg transform='translate%2838 40%29 scale%281.3%29' stroke='%23fff' stroke-opacity='0.13' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate%280%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%2860%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28120%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28180%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28240%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28300%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3C/g%3E%3Cg transform='translate%28128 92%29 scale%281.7%29' stroke='%23fff' stroke-opacity='0.09' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate%280%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%2860%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28120%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28180%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28240%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28300%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3C/g%3E%3Cg transform='translate%2858 142%29 scale%280.9%29' stroke='%23fff' stroke-opacity='0.12' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate%280%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%2860%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28120%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28180%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28240%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28300%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3C/g%3E%3Cg transform='translate%28158 22%29 scale%280.7%29' stroke='%23fff' stroke-opacity='0.12' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate%280%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%2860%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28120%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28180%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28240%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28300%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.13'%3E%3Ccircle cx='92' cy='26' r='2'/%3E%3Ccircle cx='16' cy='98' r='2.4'/%3E%3Ccircle cx='104' cy='156' r='2'/%3E%3Ccircle cx='166' cy='150' r='1.6'/%3E%3Ccircle cx='80' cy='78' r='1.6'/%3E%3C/g%3E%3C/svg%3E");--snowy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg transform='translate%2838 40%29 scale%281.3%29' stroke='%238cc4d6' stroke-opacity='0.13' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate%280%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%2860%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28120%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28180%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28240%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28300%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3C/g%3E%3Cg transform='translate%28128 92%29 scale%281.7%29' stroke='%238cc4d6' stroke-opacity='0.09' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate%280%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%2860%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28120%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28180%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28240%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28300%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3C/g%3E%3Cg transform='translate%2858 142%29 scale%280.9%29' stroke='%238cc4d6' stroke-opacity='0.12' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate%280%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%2860%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28120%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28180%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28240%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28300%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3C/g%3E%3Cg transform='translate%28158 22%29 scale%280.7%29' stroke='%238cc4d6' stroke-opacity='0.12' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate%280%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%2860%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28120%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28180%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28240%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3Cpath transform='rotate%28300%29' d='M0 0V-14M0-9L-4-13M0-9L4-13M0-5L-3-8M0-5L3-8'/%3E%3C/g%3E%3Cg fill='%238cc4d6' fill-opacity='.32'%3E%3Ccircle cx='92' cy='26' r='2'/%3E%3Ccircle cx='16' cy='98' r='2.4'/%3E%3Ccircle cx='104' cy='156' r='2'/%3E%3Ccircle cx='166' cy='150' r='1.6'/%3E%3Ccircle cx='80' cy='78' r='1.6'/%3E%3C/g%3E%3C/svg%3E");--tartan:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23000' fill-opacity='.12'%3E%3Cpath d='M0 0H44V120H0zM0 0H120V44H0z'/%3E%3C/g%3E%3Cg fill='%23c42a48' fill-opacity='.14'%3E%3Cpath d='M66 0H92V120H66zM0 66H120V92H0z'/%3E%3C/g%3E%3Cg stroke='%23ffc861' stroke-opacity='.17' stroke-width='1.500'%3E%3Cpath d='M79 0V120M0 79H120'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-opacity='.08' stroke-width='1.500'%3E%3Cpath d='M22 0V120M0 22H120'/%3E%3C/g%3E%3C/svg%3E");--twill:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 1L1-1M0 6L6 0M5 7L7 5' stroke='%23000' stroke-opacity='.14'/%3E%3C/svg%3E");--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .9 0 0 0 -.36'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url%28%23n%29' opacity='.34'/%3E%3C/svg%3E");--linen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Cpath d='M0 .5H5' stroke='%23fff' stroke-opacity='.05'/%3E%3Cpath d='M.5 0V5' stroke='%23000' stroke-opacity='.06'/%3E%3C/svg%3E")}
 #le-24{background:radial-gradient(90% 60% at 50% 0,#ffffff14,transparent),var(--knit),var(--red)}
@@ -193,7 +211,7 @@ header:after{content:"";z-index:1;position:absolute;inset:0;pointer-events:none;
 <li><div class="pic" data-i="parmentier"></div><b>Parmentier de canard des soirs de fête</b><span>Canard et patate douce</span></li>
 </ul>
 </div></section>
-<section class="band teal"><div class="lights" aria-hidden="true"></div><div class="in">
+<section class="band teal" id="boissons"><div class="lights" aria-hidden="true"></div><div class="in">
   <h3>Les bulles et cocktails</h3>
 <ul class="grid g4 tall">
 <li class=wide><div class="pic" data-i="champagne"></div><b>Champagne</b><span>Pour trinquer tous ensemble</span></li>
@@ -223,6 +241,19 @@ header:after{content:"";z-index:1;position:absolute;inset:0;pointer-events:none;
 <div class="scene"><svg class="light" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="La maison dessinée sous la neige, avec un lutin derrière le toit"><use href="#villa" width="1200" height="640"/></svg></div>
 </section>
 </main>
+<button class="panier" type="button" hidden></button>
+<dialog aria-labelledby="cmd-t">
+  <form novalidate>
+    <h2 id="cmd-t" tabindex="-1">Ma commande</h2>
+    <ul></ul>
+    <label>Prénom<input name="nom" maxlength="30" autocomplete="given-name" required></label>
+    <label>Une précision ?<input name="note" maxlength="120" placeholder="Sans glaçons, peu d’alcool…" autocomplete="off"></label>
+    <p class="err" role="alert"></p>
+    <button class="go">Envoyer la commande</button>
+    <button class="non" type="button">Continuer à choisir</button>
+  </form>
+  <div class="fini" hidden><h2 tabindex="-1">C’est commandé !</h2><p class="bravo"></p><button class="go" type="button">Retour à la carte</button></div>
+</dialog>
 <footer><p>Joyeux Noël à tous</p></footer>
 
 <script>
@@ -299,6 +330,36 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('o
 document.querySelectorAll('.pic,.lights,header,.scene').forEach(e=>io.observe(e));
 }
 
+</script>
+<script>
+{ // Commande de boissons : le relais transmet à Telegram. Sans adresse de relais, rien ne s'affiche.
+const RELAIS='https://noel-boissons.ledeboucheurgrenoblois.workers.dev';
+if(RELAIS){
+const $=(q,e=document)=>e.querySelector(q),dlg=$('dialog'),form=$('form',dlg),fini=$('.fini',dlg),bar=$('.panier'),err=$('.err',dlg),go=$('.go',form);
+const verres={},noms={};let envoi=false;
+const memo={lire(){try{return localStorage.getItem('prenom')||''}catch{return''}},garder(v){try{localStorage.setItem('prenom',v)}catch{}}};
+const boite=(id,court)=>{const d=document.createElement('div');d.className='qte';d.dataset.b=id;if(court)d.dataset.court=1;return d};
+const dessine=d=>{const id=d.dataset.b,n=verres[id]||0,nom=noms[id];
+  d.innerHTML=n||d.dataset.court?`<button type="button" data-d="-1" aria-label="Retirer un verre : ${nom}">−</button><output>${n}</output><button type="button" data-d="1" aria-label="Ajouter un verre : ${nom}">+</button>`:`<button type="button" class="plus1" data-d="1" aria-label="Ajouter : ${nom}">Ajouter</button>`};
+const maj=()=>{const t=Object.values(verres).reduce((a,b)=>a+b,0);bar.hidden=!t;bar.textContent=`Commander ${t} verre${t>1?'s':''}`;go.disabled=envoi||!t;document.querySelectorAll('.qte').forEach(dessine)};
+document.querySelectorAll('#boissons li').forEach(li=>{const id=$('[data-i]',li).dataset.i;noms[id]=$('b',li).textContent;li.append(boite(id))});
+document.addEventListener('click',e=>{const b=e.target.closest('.qte button');if(!b||envoi)return;const q=b.parentNode,id=q.dataset.b,d=+b.dataset.d;
+  verres[id]=Math.min(10,Math.max(0,(verres[id]||0)+d));if(!verres[id])delete verres[id];maj();($(`[data-d="${d}"]`,q)||$('button',q)).focus({preventScroll:true})});
+bar.onclick=()=>{form.hidden=false;fini.hidden=true;err.textContent='';form.nom.value||=memo.lire();
+  $('ul',form).replaceChildren(...Object.keys(noms).filter(i=>verres[i]).map(i=>{const li=document.createElement('li');li.append(noms[i],boite(i,1));return li}));maj();dlg.showModal();$('h2',form).focus()};
+$('.non',form).onclick=$('.go',fini).onclick=()=>dlg.close();
+dlg.addEventListener('cancel',e=>{if(envoi)e.preventDefault()});
+form.onsubmit=async e=>{e.preventDefault();if(envoi)return;const nom=form.nom.value.trim();
+  if(!nom){err.textContent='Il manque le prénom, pour savoir à qui apporter le verre.';form.nom.focus();return}
+  envoi=true;err.textContent='';go.disabled=true;go.textContent='Envoi…';$('.non',form).hidden=true;let ok=false,st=0;
+  try{const r=await fetch(RELAIS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom,note:form.note.value,verres}),signal:AbortSignal.timeout?.(12000)});ok=r.ok;st=r.status}catch{}
+  envoi=false;go.textContent='Envoyer la commande';$('.non',form).hidden=false;
+  if(ok){memo.garder(nom);for(const k in verres)delete verres[k];form.note.value='';form.hidden=true;fini.hidden=false;$('.bravo',fini).textContent=`Merci ${nom}, la commande est bien partie. Le verre arrive bientôt.`;$('h2',fini).focus()}
+  else err.textContent=st===429?'Beaucoup de commandes en même temps. Réessayez dans une minute.':'La commande n’a pas pu être confirmée. Vérifiez la connexion, puis réessayez.';
+  maj()};
+$('nav').insertAdjacentHTML('beforeend','<a href="#boissons">Commander à boire</a>');
+maj();
+}}
 </script>
 </body>
 </html>
