@@ -118,10 +118,10 @@ footer p{font:400 clamp(26px,4vw,38px)/1.15 "Yeseva One",Georgia,serif}
 @media(max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Commande de boissons */
 button{font:600 17px/1 Figtree,system-ui,sans-serif;border:0;border-radius:23px;min-height:46px;cursor:pointer;color:inherit;background:none;touch-action:manipulation}
-.cmd{margin-top:12px;padding:0 22px;background:var(--snow);color:#0f4d55}
+.choix{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.cmd{margin-top:12px;padding:0 22px;background:var(--snow);color:#0f4d55}
 button:focus-visible,dialog :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 dialog{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:26px;padding:28px 24px 24px;background:var(--snow);color:var(--ink);overscroll-behavior:contain}
-dialog::backdrop{background:#2b050dcc}dialog h2{font-size:34px;color:var(--red)}
+dialog::backdrop{background:#2b050dcc}dialog h2{font-size:34px;color:var(--red)}dialog h2:focus-visible{outline:0}
 dialog .quoi{margin:6px 0 18px;color:#7b3a47}
 dialog label{display:block;font-weight:600;margin-top:14px}
 dialog input,dialog textarea{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;border:2px solid #d9a9ae;border-radius:14px;background:#fff;color:var(--ink);font:17px Figtree,system-ui,sans-serif}
@@ -356,8 +356,9 @@ const invites=[['Stan','#2b8385'],['Marion','#e25563'],['Clémence','#ffc861'],[
 $('.qui',form).innerHTML=invites.map(([n,c])=>`<label><input type="radio" name="nom" value="${n}">${avatars[n]||`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="27" fill="${c}"/><text x="32" y="51" text-anchor="middle" font-family="Yeseva One,Georgia,serif" font-size="29" fill="${/ffc861|f2a49b/.test(c)?'#3d0915':'#fff'}">${n[0]}</text><path d="M13 21Q18 1 37 3Q52 5 55 20Q46 13 44 19Z" fill="#c42a48"/><rect x="9" y="17" width="39" height="9" rx="4.500" fill="#fff" stroke="#e3d3d6"/><circle cx="55" cy="21" r="5.500" fill="#fff" stroke="#e3d3d6"/></svg>`}${n}</label>`).join('');
 const memo={lire(){try{return localStorage.getItem('prenom')||''}catch{return''}},garder(v){try{localStorage.setItem('prenom',v)}catch{}}};
 document.querySelectorAll('#boissons li').forEach(li=>{const nom=$('b',li).textContent,b=document.createElement('button');
-  b.type='button';b.className='cmd';b.textContent='Commander';b.setAttribute('aria-label',`Commander : ${nom}`);li.append(b);
-  b.onclick=()=>{boisson=$('[data-i]',li).dataset.i;$('h2',form).textContent=nom;$('.quoi',form).textContent=$('span',li).textContent;
+  b.type='button';b.className='cmd';b.textContent='Commander';b.setAttribute('aria-label',`Commander : ${nom}`);li.append(b);li.classList.add('choix');
+  li.onclick=()=>{ // toute la tuile, bouton compris
+    boisson=$('[data-i]',li).dataset.i;$('h2',form).textContent=nom;$('.quoi',form).textContent=$('span',li).textContent;
     form.hidden=false;fini.hidden=true;err.textContent='';form.note.value='';form.nom.value||=memo.lire();dlg.showModal();$('h2',form).focus()}});
 non.onclick=$('.go',fini).onclick=()=>dlg.close();
 dlg.addEventListener('cancel',e=>{if(envoi)e.preventDefault()});
