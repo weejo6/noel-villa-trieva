@@ -126,6 +126,14 @@ dialog .quoi{margin:6px 0 18px;color:#7b3a47}
 dialog label{display:block;font-weight:600;margin-top:14px}
 dialog input,dialog textarea{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;border:2px solid #d9a9ae;border-radius:14px;background:#fff;color:var(--ink);font:17px Figtree,system-ui,sans-serif}
 dialog textarea{height:76px;padding:11px 14px;line-height:1.4;resize:none}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:600}
+.qui{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 0;margin:8px -8px 0}
+.qui label{position:relative;margin:0;padding:6px 0 7px;border-radius:16px;text-align:center;font-size:14px;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.qui input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.qui svg{width:58px;height:58px;margin:0 auto 4px}
+.qui label:has(:checked){box-shadow:inset 0 0 0 2.5px var(--red);background:#7d112814;color:var(--red)}
+@media(max-width:350px){.qui label{font-size:12.5px}}
+.qui label:has(:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
 dialog ::placeholder{color:#8a5a63;opacity:1}
 dialog .go{width:100%;min-height:54px;border-radius:27px;margin-top:22px;background:var(--red);color:#fff;font-size:18px}dialog .go:disabled{opacity:.6}
 dialog .non{width:100%;margin-top:6px;color:var(--red)}dialog .err{margin-top:14px;color:#a3122c;font-weight:600}dialog .err:empty{display:none}
@@ -241,7 +249,7 @@ header:after{content:"";z-index:1;position:absolute;inset:0;pointer-events:none;
   <form novalidate>
     <h2 id="cmd-t" tabindex="-1"></h2>
     <p class="quoi"></p>
-    <label>Prénom<input name="nom" maxlength="30" autocomplete="given-name" required></label>
+    <fieldset><legend>Pour qui ?</legend><div class="qui"></div></fieldset>
     <label>Une précision ?<textarea name="note" rows="2" maxlength="120" placeholder="Sans glaçons, peu d’alcool, supplément gingembre…" autocomplete="off"></textarea></label>
     <p class="err" role="alert"></p>
     <button class="go">Commander</button>
@@ -332,6 +340,9 @@ const RELAIS='https://noel-boissons.ledeboucheurgrenoblois.workers.dev';
 if(RELAIS){
 const $=(q,e=document)=>e.querySelector(q),dlg=$('dialog'),form=$('form',dlg),fini=$('.fini',dlg),err=$('.err',dlg),go=$('.go',form),non=$('.non',form);
 let boisson='',envoi=false;
+// Les invités : prénom, couleur de la pastille
+const invites=[['Stan','#2b8385'],['Marion','#e25563'],['Clémence','#ffc861'],['Marine','#3f7fb0'],['Michèle','#8a5aa0'],['Momo','#3f8f5a'],['Ghislaine','#f2a49b'],['Lisa','#d9783c']];
+$('.qui',form).innerHTML=invites.map(([n,c])=>`<label><input type="radio" name="nom" value="${n}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="27" fill="${c}"/><text x="32" y="51" text-anchor="middle" font-family="Yeseva One,Georgia,serif" font-size="29" fill="${/ffc861|f2a49b/.test(c)?'#3d0915':'#fff'}">${n[0]}</text><path d="M13 21Q18 1 37 3Q52 5 55 20Q46 13 44 19Z" fill="#c42a48"/><rect x="9" y="17" width="39" height="9" rx="4.500" fill="#fff" stroke="#e3d3d6"/><circle cx="55" cy="21" r="5.500" fill="#fff" stroke="#e3d3d6"/></svg>${n}</label>`).join('');
 const memo={lire(){try{return localStorage.getItem('prenom')||''}catch{return''}},garder(v){try{localStorage.setItem('prenom',v)}catch{}}};
 document.querySelectorAll('#boissons li').forEach(li=>{const nom=$('b',li).textContent,b=document.createElement('button');
   b.type='button';b.className='cmd';b.textContent='Commander';b.setAttribute('aria-label',`Commander : ${nom}`);li.append(b);
@@ -339,8 +350,8 @@ document.querySelectorAll('#boissons li').forEach(li=>{const nom=$('b',li).textC
     form.hidden=false;fini.hidden=true;err.textContent='';form.note.value='';form.nom.value||=memo.lire();dlg.showModal();$('h2',form).focus()}});
 non.onclick=$('.go',fini).onclick=()=>dlg.close();
 dlg.addEventListener('cancel',e=>{if(envoi)e.preventDefault()});
-form.onsubmit=async e=>{e.preventDefault();if(envoi)return;const nom=form.nom.value.trim();
-  if(!nom){err.textContent='Il manque le prénom, pour savoir à qui apporter le verre.';form.nom.focus();return}
+form.onsubmit=async e=>{e.preventDefault();if(envoi)return;const nom=form.nom.value;
+  if(!nom){err.textContent='Touchez un prénom, pour savoir à qui apporter le verre.';form.nom[0].focus();return}
   envoi=go.disabled=non.hidden=true;err.textContent='';go.textContent='Envoi…';let ok=false,st=0;
   try{const r=await fetch(RELAIS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom,note:form.note.value,verres:{[boisson]:1}}),signal:AbortSignal.timeout?.(12000)});ok=r.ok;st=r.status}catch{}
   envoi=go.disabled=non.hidden=false;go.textContent='Commander';
